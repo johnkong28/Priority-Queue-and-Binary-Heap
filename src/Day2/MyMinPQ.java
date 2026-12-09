@@ -1,5 +1,7 @@
 package Day2;
 
+import java.util.NoSuchElementException;
+
 /**
  * A minimum priority queue built on a binary heap.
  *
@@ -25,24 +27,37 @@ public class MyMinPQ<Key extends Comparable<Key>> {
 
     /** Is the priority queue empty? */
     public boolean isEmpty() {
-        return false;  // TODO (Step 1)
+        return n>0;  // TODO (Step 1)
     }
 
     /** Number of keys in the priority queue. */
     public int size() {
-        return -1;     // TODO (Step 1)
+        return n;     // TODO (Step 1)
     }
 
     /** Return (but do not remove) the smallest key. */
     public Key min() {
         // TODO (Step 1): throw a NoSuchElementException if the heap is empty,
         //                otherwise return the smallest key. Where does it live?
-        return null;
+        if (this.isEmpty()){
+            throw new NoSuchElementException("e");
+        }
+        return pq[0];
     }
 
     /** Add a key: put it at the end, then swim it up. */
     public void insert(Key x) {
-        if (n == pq.length - 1) resize(2 * pq.length);   // PROVIDED line: grow when full
+        if (n == pq.length - 1) resize(2 * pq.length);
+        n++;
+        pq[n] = x;
+        int i = n-1;
+        while (pq[i+1].compareTo(pq[i])>0 && i>0){
+            Key temp = pq[i+1];
+            pq[i+1] = pq[i];
+            pq[i] = temp;
+            i--;
+        }
+        // PROVIDED line: grow when full
         // TODO (Step 2):
         //   1. add one to n
         //   2. put x at the end of the heap (index n)
