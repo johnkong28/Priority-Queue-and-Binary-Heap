@@ -1,5 +1,6 @@
 package Day1;
 
+import Day2.MyMinPQ;
 import edu.princeton.cs.algs4.MinPQ;
 
 import java.io.File;
@@ -18,12 +19,12 @@ import java.util.Scanner;
 public class HomeworkPlanner {
 
     // Day 2: change MinPQ to Day2.MyMinPQ here (and in the constructor).
-    private MinPQ<Assignment> pq;
+    private MyMinPQ<Assignment> pq;
 
     /** Create an empty planner. */
     public HomeworkPlanner() {
         // TODO: create a new, empty MinPQ and save it in pq
-        pq = new MinPQ();
+        pq = new MyMinPQ();
     }
 
     /** Add an assignment to the planner. */
